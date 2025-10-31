@@ -1,0 +1,372 @@
+@font-face {
+  font-family: 'Montserrat';
+  src: url('./fonts/Montserrat-Regular.woff2') format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('./fonts/Montserrat-Medium.woff2') format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('./fonts/Montserrat-Bold.woff2') format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  background: #fafafc;
+  min-width: 375px;
+  font-family: 'Montserrat', sans-serif;
+  color: #919191;
+}
+
+.header {
+  box-shadow: 0 1px 3px 0 rgba(11, 12, 13, 0.16), 0 0 1px 0 rgba(11, 12, 13, 0.24);
+  background: #fff;
+}
+
+.container {
+  max-width: 1192px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+}
+
+.header-wrapper {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+.total-notes {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  text-align: right;
+  color: #000;
+}
+
+#notes-counter {
+  font-weight: 700;
+}
+
+.main-section {
+  padding: 24px 0;
+  width: 100%;
+}
+
+.note-form {
+  box-shadow: 0 8px 12px 0 rgba(11, 12, 13, 0.08), 0 16px 24px 0 rgba(11, 12, 13, 0.04), 0 1px 2px 0 rgba(11, 12, 13, 0.08);
+  background: #fff;
+  border-radius: 4px;
+  padding: 24px;
+
+}
+
+.name {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 200%;
+}
+
+.note-description-section {
+  margin-top: 12px;
+  display: flex;
+  gap: 24px;
+}
+
+.textarea-section {
+  max-width: 845px;
+  width: 100%;
+}
+
+input, input::placeholder, textarea, textarea::placeholder {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 171%;
+  font-family: inherit;
+}
+
+input,
+textarea {
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+
+input {
+  max-width: 344px;
+  width: 100%;
+  height: 36px;
+}
+
+textarea {
+  width: 100%;
+  height: 84px;
+  resize: none;
+}
+
+fieldset {
+  all: unset;
+}
+
+legend {
+  all: unset
+}
+
+.colour-options {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  padding-left: 0;
+}
+
+.circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: green;
+  appearance: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.circle[value="yellow"] {
+  background-color: #f3db7d;;
+}
+
+.circle[value="green"] {
+  background-color: #c2f37d;
+}
+
+.circle[value="blue"] {
+  background-color: #7de1f3;
+}
+
+.circle[value="red"] {
+  background-color: #f37d7d;
+}
+
+.circle[value="purple"] {
+  background-color: #e77df3;
+}
+
+.circle:hover {
+  transform: scale(1.2);
+}
+
+.circle:checked {
+  border-color: white;
+  box-shadow: 0 0 0 3px white, /* Внутренняя обводка для создания промежутка */ 0 0 0 4.5px #007BFF; /* Внешняя обводка */
+}
+
+
+.submit-button {
+  border-style: none;
+  border-radius: 10px;
+  width: 232px;
+  height: 36px;
+  background-color: #457cdc;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  color: #fff;
+  padding: 6px 24px 6px 55px;
+  margin-top: 12px;
+  cursor: pointer;
+  position: relative;
+}
+
+.submit-button:hover {
+  background-color: #2e5396;
+}
+
+.submit-button::before {
+  content: "";
+  background-image: url("./img/plus.svg");
+  position: absolute;
+  left: 24px;
+  top: 6px;
+  width: 24px;
+  height: 24px;
+  margin: auto;
+  background-repeat: no-repeat;
+}
+
+.filter {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 200%;
+  color: #000;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding-top: 24px;
+}
+
+#checkbox {
+  width: auto;
+  height: auto;
+  cursor: pointer;
+}
+
+.notes {
+  gap: 24px;
+  padding-top: 12px;
+  /*display: flex;*/
+  /*flex-wrap: wrap;*/
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+h1 {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  text-align: center;
+  color: #000;
+
+}
+
+.empty-state {
+  padding-top: 140px;
+  margin: 0 auto;
+}
+
+.list-item {
+  display: block;
+  border-radius: 10px;
+  /*max-width: 368px;*/
+  height: fit-content;
+  box-shadow: 0 4px 8px 0 rgba(11, 12, 13, 0.08), 0 8px 16px 0 rgba(11, 12, 13, 0.04), 0 1px 2px 0 rgba(11, 12, 13, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /*flex: 1 1 300px;*/
+}
+
+/* Стили для цветов заметок */
+.note-title.green {
+  background-color: #c2f37d;
+
+}
+
+.note-title.blue {
+  background-color: #7de1f3;
+}
+
+.note-title.red {
+  background-color: #f37d7d;
+}
+
+.note-title.yellow {
+  background-color: #f3db7d;
+}
+
+.note-title.purple {
+  background-color: #e77df3;
+}
+
+.note-title {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  align-items: center;
+}
+
+.note-description {
+  padding: 12px;
+  background-color: #fff;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 171%;
+  color: #000;
+}
+
+.buttons-container {
+  display: flex;
+  gap: 10px;
+
+}
+
+.addToFavorites-btn,
+.deleteNote-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 5px;
+  transition: all 0.3s ease;
+}
+
+.addToFavorites-btn:hover,
+.deleteNote-btn:hover {
+  transform: scale(1.2);
+}
+
+.messages-box {
+  position: absolute;
+  top: 640px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.message {
+  box-shadow: 0 8px 12px 0 rgba(11, 12, 13, 0.08), 0 16px 24px 0 rgba(11, 12, 13, 0.04), 0 1px 2px 0 rgba(11, 12, 13, 0.08);
+  border-radius: 10px;
+  padding: 12px 24px 12px 48px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 171%;
+  color: #fff;
+  background-repeat: no-repeat;
+  background-position: 12px center;
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.message.hidden {
+  opacity: 0;
+  transform: scale(.90);
+  pointer-events: none;
+}
+
+.message.success {
+  background-color: #47b27d;
+  background-image: url("./img/Done.svg");
+  border: 1px solid #47b27d;
+}
+
+.message.error {
+  background-color: #f23d5b;
+  background-image: url("./img/warning.svg");
+  border: 1px solid #f23d5b;
+}
+
+@media screen and (max-width: 1200px) {
+
+  .notes {
+    grid-template-columns: minmax(1fr, 500px);
+  }
+}
+
+@media screen and (max-width: 576px) {
+
+  .note-description-section {
+    flex-direction: column;
+  }
+  .messages-box {
+    top: 400px;
+  }
+}
+

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+  >
+  <meta
+    http-equiv="X-UA-Compatible"
+    content="ie=edge"
+  >
+  <title>NOTES</title>
+  <link
+    rel="stylesheet"
+    href="reset.css"
+  >
+  <link
+    rel="stylesheet"
+    href="styles.css"
+  >
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <div class="header-wrapper">
+      <a
+        class="notes-link"
+        href="#"
+      >
+        <img
+          src="./img/Notes-img.png"
+          alt="Notes"
+        >
+      </a>
+      <div class="total-notes">
+        <img
+          src="./img/list-img.svg"
+          alt="list"
+        >
+        Всего заметок:
+        <span id="notes-counter">0</span>
+      </div>
+    </div>
+  </div>
+
+
+</header>
+<main class="main-section">
+  <div class="container">
+    <form
+      class="note-form"
+      name="notes"
+    >
+      <h3 class="name">Название заметки</h3>
+      <input
+        class="input"
+        type="text"
+        id="note-title"
+        placeholder="Напишите название новой заметки..."
+      >
+      <div class="note-description-section">
+        <div class="textarea-section">
+          <h3 class="name">Описание новой заметки</h3>
+          <textarea
+            class="textarea"
+            id="note-description"
+            placeholder="Напишите описание новой заметки..."
+          ></textarea>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend class="name">Выберите цвет заметки</legend>
+          <ul class="colour-options">
+            <li>
+              <input
+                checked
+                class="circle"
+                type="radio"
+                name="color"
+                value="yellow"
+                aria-label="yellow"
+              />
+            </li>
+            <li>
+              <input
+                class="circle"
+                type="radio"
+                name="color"
+                value="red"
+                aria-label="red"
+              />
+            </li>
+            <li>
+              <input
+                class="circle"
+                type="radio"
+                name="color"
+                value="green"
+                aria-label="green"
+              />
+            </li>
+            <li>
+              <input
+                class="circle"
+                type="radio"
+                name="color"
+                value="blue"
+                aria-label="blue"
+              />
+            </li>
+            <li>
+              <input
+                class="circle"
+                type="radio"
+                name="color"
+                value="purple"
+                aria-label="purple"
+              />
+            </li>
+          </ul>
+          <button
+            type="submit"
+            class="submit-button"
+          >Добавить заметку
+          </button>
+        </fieldset>
+      </div>
+
+
+    </form>
+
+    <div class="filter">
+      <input
+        type="checkbox"
+        name="checkbox"
+        id="checkbox"
+        class="checkbox"
+      />
+      <span id="filter-text">Показать только избранные заметки</span>
+    </div>
+    <div
+      id="empty-state"
+      class="empty-state"
+    >
+      <h1>У вас нет еще ни одной заметки <br>
+        Заполните поля выше и создайте свою первую заметку!
+      </h1>
+    </div>
+    <ul class="notes">
+      <!--    рендер заметок-->
+
+
+    </ul>
+
+    <div class="messages-box">
+      <!--     сообщения-->
+    </div>
+
+  </div>
+
+
+</main>
+<script src="index.js"></script>
+</body>
+</html>
